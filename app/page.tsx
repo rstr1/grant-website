@@ -216,18 +216,16 @@ export default function Page() {
                 <main className="lg:w-[56%] lg:py-28">
                     <Section id="about" label="About" hideHeading>
                         <Paragraph>
-                            Hi there! My name is <Em>Grant</Em>. I&apos;m a software engineer — which means I solve problems.
-                            Not the big problems like &apos;What makes a life well-lived?&apos; or
-                            &apos;How do I stop myself from scrolling reels?&apos; Now those are obviously
-                            important issues — they just sit outside of my profession. I solve
-                            practical problems, the kind that involve digging through complex systems to find what broke, communicating it clearly to stakeholders, and then building to avoid potential failures cropping up.
+                            Hi there, I&apos;m <Em>Grant!</Em> I&apos;m a software engineer and I love learning and creating new things.
                         </Paragraph>
                         <Paragraph>
-                            I&apos;ve recently completed a <Em>Bachelor of Advanced Computing</Em> &amp; <Em>Bachelor of Commerce</Em> at <Em>The University of Sydney</Em>. Throughout my studies, unit selection has been guided predominantly by my thirst for new and challenging material.
-                            On the comp-sci side, I placed a focus on developing skills surrounding machine learning, cybersecurity and cloud computing. These are supported on the commerce side by corporate finance and investment management knowledge.
+                            In 2026, I completed my <Em>Bachelor of Advanced Computing</Em> &amp; <Em>Bachelor of Commerce</Em> at <Em>USYD</Em>.
                         </Paragraph>
                         <Paragraph>
-                            In my free time at home, I typically try to work on side-projects (currently a long-term video game project) and also love actively searching for new music. If given the choice, I&apos;d really rather be outdoors — <Em>fishing</Em>, hiking, practising photography, really anything that gets me away from the internet and grounded in the real world.
+                            I&apos;ve spent the past 5 years pouring myself into the some of the most interesting units available: <Em>machine learning</Em>, <Em>cybersecurity</Em> and <Em>cloud computing</Em> on the computer science side, with <Em>corporate finance</Em> and <Em>portfolio management</Em> on the commerce side.
+                        </Paragraph>
+                        <Paragraph>
+                            In my free time, I tend to work on <Em>side-projects</Em> and love seeking out <Em>new music</Em>. Given the option though, I&apos;d  rather be outdoors — <Em>fishing</Em>, <Em>hiking</Em>, <Em>taking photos</Em>, anything that gets me away from the screens.
                         </Paragraph>
                     </Section>
 
