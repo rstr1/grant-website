@@ -40,12 +40,10 @@ export const albumData: Album[] = [
     review:
       `Very digestible introduction to soundscape works. One of my favourite albums to fall asleep to. 'Everything In Its Right Place' has an iconic intro immediately setting the tone for the rest of the album. The rest of the songs take you on a journey through Thom's shattered mental state following the immense success of OK Computer and the band's touring. It continues on from the theme of their previous album focusing more on conveying the emotions and atmosphere of the increasing social isolation and anxiety accompanying the rise of the digital age.
 
-Aside from the increasingly relevant societal warning echoed throughout the album, Radiohead undertakes one of the biggest music profile switches of any band. Ditching the more typical rock-guitar instrumentation of their highly-successful previous album and instead leaning into the more experimental features that OK Computer piloted: electronic music, walls of sound / soundscapes. On top of being a very risky and bold move from the band, this shift serves to symbolise humanity's acceptance of the rise of the digital age and its insidious influence on society. 
+Aside from the increasingly relevant societal warning echoed throughout the album, Radiohead undertakes one of the biggest music profile switches of any band. Ditching the more typical rock-guitar instrumentation of their highly-successful previous album and instead leaning into the more experimental features that OK Computer piloted: electronic music, walls of sound / soundscapes. On top of being a very risky and bold move from the band, this shift serves to symbolise humanity's acceptance of the rise of the digital age and its potentially insidious influence on society. 
 
-Traditionally, my taste in music revolved largely around the lyricisation and message of albums. This album introduced me to the concept of 'walls of sound' which typically are vocal free. Kid A's soundscapes are largely nonsensical even after many listens, but the combination of words used are still enough to convey their message and double to push the uneasy mood and depict the confusion and anxiety exuding out of the album's world.
-
-This was the first album that I listened to from start-to-end without multitasking, just enjoying the journey in my bed in the darkness.`,
-    rating: 9.7,
+Traditionally, my taste in music revolved largely around the lyricisation and message of albums. This album introduced me to the concept of 'walls of sound' which typically are vocal free. This was the first album that I listened to from start-to-end without multitasking, just enjoying the journey in my bed in the darkness.`,
+    rating: 9.8,
     mbid: "e75c0549-ad55-39e3-8025-c72c5d4a3c5d",
     background: 0x422a27,
   },
@@ -56,8 +54,7 @@ This was the first album that I listened to from start-to-end without multitaski
     year: 2007,
     genre: "Alternative Rock",
     favouriteTrack: "Weird Fishes / Arpeggi",
-    review:
-      `15 Step is another great opening song. My entry into Radiohead. Their most jolly album. Got put off this album before listening because I thought the cover was too ugly.`,
+    review: "",
     rating: 9.3,
     mbid: "6e335887-60ba-38f0-95af-fae7774336bf",
     background: 0x031725,
@@ -129,8 +126,7 @@ This was the first album that I listened to from start-to-end without multitaski
     year: 1975,
     genre: "Progressive Rock / Art Rock",
     favouriteTrack: "Wish You Were Here",
-    review:
-      `Amazing listening experience. Unshuffleable. Two 10+ min songs but you don't even notice.`,
+    review: "",
     rating: 9.4,
     mbid: "1a272023-10d3-38ee-bab3-317b55fcc21d",
     background: 0xffffff,
@@ -142,7 +138,10 @@ This was the first album that I listened to from start-to-end without multitaski
     year: 1997,
     genre: "Alternative Rock / Art Rock",
     favouriteTrack: "",
-    review: "",
+    review:
+      `OK Computer on release was a cautionary tale, combatting the rising age of technology with a healthy dose of skepticism. It portrayed a cold, isolating society with themes of distrust and alienation as a result of the insidious creep of technology, mass consumerism and political corruption.
+
+In our modern day context, OK Computer's message has never rang more true. The US in particular appears to be a magnification of the combination of all tropes discussed in the album. Over the past decade the country's political reputation has fallen into a tailspin. Hyper-consumerism continues to grow with companies like Amazon and Temu providing low-cost, easy-to-use platforms for online shopping. Trump and his various controversies: unsubstantiated claims of widespread voting fraud; the Capitol riots; ICE; travel bans; multiple step-backs from major global agreements; overturning Roe vs. Wade; and overall turning into a cultural figurehead for an increasingly facist MAGA army.`,
     rating: 9.5,
     mbid: "b1392450-e666-3926-a536-22c65f834433",
     background: 0x94cee4,
@@ -154,9 +153,7 @@ This was the first album that I listened to from start-to-end without multitaski
     year: 1977,
     genre: "Soft Rock / Folk Pop",
     favouriteTrack: "",
-    review:
-      `When I first listened to it, I had the thought that it sounded dated and was perhaps not for me. Over further listens however, my perspective has shifted. It is a masterpiece that perfectly carves out a slice of the 70's.
-      The behind the scenes drama is an added bonus.`,
+    review: "",
     rating: 9.4,
     mbid: "416bb5e5-c7d1-3977-8fd7-7c9daf6c2be6",
     background: 0xfffdea,
@@ -174,9 +171,9 @@ This was the first album that I listened to from start-to-end without multitaski
       Probably the sole reason I can't enjoy the album more.
       I remember studying 'Money' in early high school for its 7/4 time signature, but I couldn't get
       into the rest of the album (was only listening to EDM back then).`,
-    rating: 9.3,
+    rating: 8.9,
     mbid: "f5093c06-23e3-404f-aeaa-40f72885ee3a",
-    background: 0x000000,
+    background: 0x050402,
   },
   {
     key: "Pulsar",
@@ -436,11 +433,11 @@ This was the first album that I listened to from start-to-end without multitaski
     title: "Buzz",
     artist: "NIKI",
     year: 2024,
-    genre: "Folk Pop",
+    genre: "Pop",
     favouriteTrack: "Heirloom Pain",
     review:
-      `This album was good, but nothing too special. I'm a NIKI fan, but there are definitely some more forgettable songs on this album in comparison to earlier works. It definitely has a step up in terms of production quality and I would say melody-wise it is on par with some previous works, but there isn't really a sense of growth (particularly lyrically) in this album that I would have hoped for. Heirloom Pain in particular is a great song in terms of what it covers in terms of family trauma, although it tends to do it in a rather on-the-nose way.`,
-    rating: 4.8,
+      `This album was good, but nothing too special. I'm a NIKI fan, but there are definitely some more forgettable songs on this album in comparison to earlier works. It definitely has a step up in terms of production quality and I would say melody-wise it is on par with some previous works, but there isn't really a sense of growth (particularly lyrically) in this album that I would have hoped for. Heirloom Pain in particular is a great song in terms of what it covers in terms of family relations, although it tends to do it in a rather on-the-nose way.`,
+    rating: 7,
     mbid: "85961bf4-8be5-4838-a8ba-0deba96efeb0",
     background: 0x8a3d3a,
   },
@@ -541,7 +538,7 @@ My saving grace is always Rich Brian but that might just be due to pre-existing 
     genre: "Alternative Metal / Pop Rock",
     favouriteTrack: "Bleed It Out",
     review:
-      `Chester Bennington was one of the greatest vocalists of all time. I hadn't fully listened to this album until recently, but Linkin Park was fundamental to my teenage years. Meteora and Hybrid Theory are definitely further up my list for the band's work, with both being slightly more edgy and more reminiscent of what Linkin Park embodied for me. Over the years its easy to discredit the band's cringeworthy sounds and their gradual shift to more pop/commercial sounds, but original works undeniably capture a period of history unlike any other band. `,
+      `Chester Bennington was one of the greatest vocalists of all time. I hadn't fully listened to this album until recently, but Linkin Park was fundamental to my teenage years. Meteora and Hybrid Theory are definitely further up my list for the band's work, with both being slightly more edgy and more reminiscent of what Linkin Park embodied for me. Over the years its easy to discredit the band's cringeworthy sounds and their gradual shift to more pop/commercial sounds, but original works undeniably captured and held onto a fragment of my adolescence.`,
     rating: 6.5,
     mbid: "a4201f5c-f0d7-319c-ba9d-ba0bac38da7a",
     background: 0xffffff,
@@ -683,7 +680,7 @@ My top track on this album has to be Big City Life, which has recently seen an A
     genre: "Alternative R&B / Art Pop",
     favouriteTrack: "White Ferrari",
     review: "",
-    rating: 9,
+    rating: 9.1,
     mbid: "0da340a0-6ad7-4fc2-a272-6f94393a7831",
     background: 0xe1e1e1,
   },
@@ -779,8 +776,21 @@ My top track on this album has to be Big City Life, which has recently seen an A
     year: 2010,
     genre: "Alternative Rock",
     favouriteTrack: "Closer to the Truth",
-    review: "",
-    rating: -1,
+    review:
+      `Cryoshell is a Danish band best known for creating the iconic songs that accompanied the release of various product lines from the BIONICLE franchise.
+
+My recollection of some of the songs on this album transcends my understanding of what an album even was. The album’s unique 2000s stylisation and grandiose lyricism perfectly capture the cold, dark and moody atmosphere of BIONICLE’s world.
+
+Rediscovering this album in 2025 as an adult is one of those magical moments that you only get once in a blue moon. This might even be my last chance to chase that feeling ever again.
+
+It’s as if you watched Seasons 1 and 2 of a TV series that proved itself to be a formative part of your childhood, only to discover, decades down the line and after hours of painstakingly hunting down the title of the original series, that there was a third and fourth season that never made it to air.
+
+I have been extremely fortunate to have been so engrossed in BIONICLE YouTube videos as a child that the discovery of this album as an adult feels as if some additional closure has finally been provided after the 2010 discontinuation of the toy line.
+
+Often I catch myself diminishing the value of certain albums and songs for feeling lazy (sometimes justly, sometimes not). Listening to this album, it’s clear that it’s not the most technical album of all time. It’s very much a product of its time and is also the first collection of work from Cryoshell.
+
+In addition to this, there was clear financial backing from the Lego company, which funded production of the album. However, in spite of the album’s simple nature and corporate backing, I still feel that as a whole it comes off as a largely genuine work. I feel as though Cryoshell sits in its own little pocket of time, where a company actually cared enough about its products to take a gamble and essentially create a band specifically for the sake of deepening its storylines and enriching the lives of children.`,
+    rating: 9,
     mbid: "06e4f9b8-3a89-4d71-910c-692719bc4a7a",
     background: 0x1e3439,
   },
