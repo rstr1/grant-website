@@ -45,7 +45,7 @@ Aside from the increasingly relevant societal warning echoed throughout the albu
 Traditionally, my taste in music revolved largely around the lyricisation and message of albums. This album introduced me to the concept of 'walls of sound' which typically are vocal free. This was the first album that I listened to from start-to-end without multitasking, just enjoying the journey in my bed in the darkness.`,
     rating: 9.8,
     mbid: "e75c0549-ad55-39e3-8025-c72c5d4a3c5d",
-    background: 0x422a27,
+    background: 0x352725,
   },
   {
     key: "IN_RAINBOWS",
@@ -165,12 +165,7 @@ In our modern day context, OK Computer's message has never rang more true. The U
     year: 1973,
     genre: "Progressive Rock / Psychedelic Rock",
     favouriteTrack: "The Great Gig in the Sky",
-    review:
-      `Didn't understand the hype until my exchange trip. Put it on the speaker in our hostel.
-      I still get anxiety when the 'Time' intro rolls around.
-      Probably the sole reason I can't enjoy the album more.
-      I remember studying 'Money' in early high school for its 7/4 time signature, but I couldn't get
-      into the rest of the album (was only listening to EDM back then).`,
+    review: "",
     rating: 8.9,
     mbid: "f5093c06-23e3-404f-aeaa-40f72885ee3a",
     background: 0x050402,

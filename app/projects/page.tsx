@@ -34,15 +34,23 @@ interface Project {
 	year: string;
 }
 
-// ─── Data — add your projects here ───────────────────────────────────────────
+// ─── Data ───────────────────────────────────────────
 
 const PROJECTS: Project[] = [
   {
-	slug: '3d-dungeon-gen', //'3d-hex-dungeon-procedural-generation',
+	slug: 'project-billy',
+	title: 'Project Billy',
+	subtitle: 'Horror-comedy multiplayer co-op game',
+	tags: ['C#', 'Unity', 'Netcode', 'Blender'],
+	status: 'in-progress',
+	year: '2025',
+  },
+  {
+	slug: '3d-dungeon-gen',
 	title: '3D Hex Dungeon Gen',
 	subtitle: 'Procedural dungeon generation with hexagonal tiling',
-	tags: ['C#', 'Unity', 'Algorithms', 'Procedural Gen', 'Game Development'],
-	status: 'in-progress',
+	tags: ['TS', 'React', '3JS', 'Proc Gen', 'Game Dev'],
+	status: 'archived',
 	year: '2026',
   },
   {
@@ -153,7 +161,7 @@ export default function ProjectsPage() {
     return (
         <div id="deep-root" className="scrollbar-hide">
 
-            {/* ── Hero / heading ── */}
+            {/* ── Hero ── */}
             <section className="min-h-[40vh] flex flex-col items-center justify-end px-[10%] pb-16 pt-36"
                 style={{
                 background: `linear-gradient(to top, ${dithered_background}, ${gradient_background})`,

@@ -8,7 +8,7 @@ import CursorGlow from "./lib/cursor-glow";
 
 import { Jost, Poppins, Playfair_Display, Inter, Jacquard_12, Geist, Geist_Mono } from "next/font/google";
 
-const jost = Jost({ subsets: ["latin"], weight: ["400", "700"] });
+const jost = Jost({ subsets: ['latin'], weight: ['400', '700'], variable: '--font-jost' });
 const poppins = Poppins({ subsets: ["latin"], weight: ["400", "700"] });
 const playfair = Playfair_Display({ subsets: ["latin"], variable: "--font-playfair" });
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
