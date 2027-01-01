@@ -1,4 +1,6 @@
 import type { Config } from "tailwindcss";
+import { forest, forest_deep } from "./app/lib/colours";
+import scrollbarHide from "tailwind-scrollbar-hide";
 
 export default {
   content: [
@@ -42,8 +44,8 @@ export default {
         dithered_background: 'rgb(16, 16, 16)',
         gradient_background: 'rgb(8, 8, 8)', // header and footer gradients
 
-        forest: '#14240A',
-        forest_deep: '#0A1505',
+        forest,
+        forest_deep,
         bone: '#DCE7E0',
         sage: '#8FA79A',
         light_green: '#39c934',
@@ -72,9 +74,8 @@ export default {
       },
       // This is where you need to include imported fonts in order to reference via tailwind.css
       fontFamily: {
-        jost: ["jost", "sans-serif"],
+        jost: ["var(--font-jost)", "sans-serif"],
         arial: "var(--font-arial)",
-        poppins: ["poppins", "sans-serif"],
         playfair: "var(--font-playfair)",
         inter: "var(--font-inter)",
         jacquard_12: "var(--font-jacquard)",
@@ -91,5 +92,5 @@ export default {
       '2xl': '1536px',
     }
   },
-  plugins: [require('tailwind-scrollbar-hide')],
+  plugins: [scrollbarHide],
 } satisfies Config;

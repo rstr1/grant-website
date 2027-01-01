@@ -202,7 +202,7 @@ function CursorLight({ still }: { still: boolean }) {
 function Placeholder() {
     return (
         <div className="flex h-full w-full items-center justify-center rounded-lg border border-dashed border-sage/20 px-4">
-            <p className="text-center font-mono text-[0.6rem] uppercase leading-relaxed tracking-[0.18em] text-sage/40">
+            <p className="text-center font-mono text-[0.6rem] uppercase leading-relaxed tracking-[0.18em] text-sage/85">
                 drop a .glb at
                 <br />
                 public{MODEL_PATH}

@@ -2,13 +2,11 @@
 
 import Link from 'next/link';
 import Footer from '../footer';
-import resolveConfig from 'tailwindcss/resolveConfig';
-import tailwindConfig from '@/tailwind.config';
+import { FadeToFooter } from '@/app/lib/components';
+import { dithered_background, gradient_background } from '@/app/lib/constants';
+import { PROJECTS, type Project, type Status } from '@/app/data/projects';
 import { useFadeIn, useTextEmWidths } from '@/app/lib/hooks'
 
-const fullConfig = resolveConfig(tailwindConfig);
-const dithered_background = fullConfig.theme.colors.forest;
-const gradient_background = fullConfig.theme.colors.forest_deep;
 const TITLE_SIZE = 'clamp(6.5rem, 10vw, 10rem)';
 const SHADOW_SCALE = 1.4;
 const ROW_TITLE_SIZE = 'clamp(1.4rem, 3vw, 2.2rem)';
@@ -21,54 +19,12 @@ function getShadowScale(emWidth: number | undefined) {
   const raw = 1 + ROW_SHADOW_OVERFLOW_EM / emWidth;
   return Math.min(Math.max(raw, ROW_SHADOW_MIN_SCALE), ROW_SHADOW_MAX_SCALE);
 }
-// ─── Types ────────────────────────────────────────────────────────────────────
-
-type Status = 'in-progress' | 'complete' | 'archived' | 'concept';
-
-interface Project {
-	slug: string;
-	title: string;
-	subtitle: string;
-	tags: string[];
-	status: Status;
-	year: string;
-}
-
-// ─── Data ───────────────────────────────────────────
-
-const PROJECTS: Project[] = [
-  {
-	slug: 'project-billy',
-	title: 'Project Billy',
-	subtitle: 'Horror-comedy multiplayer co-op game',
-	tags: ['C#', 'Unity', 'Netcode', 'Blender'],
-	status: 'in-progress',
-	year: '2025',
-  },
-  {
-	slug: '3d-dungeon-gen',
-	title: '3D Hex Dungeon Gen',
-	subtitle: 'Procedural dungeon generation with hexagonal tiling',
-	tags: ['TS', 'React', '3JS', 'Proc Gen', 'Game Dev'],
-	status: 'archived',
-	year: '2026',
-  },
-  {
-    slug: 'rpicam-mjpeg',
-    title: 'rpicam-mjpeg',
-    subtitle: 'Raspberry Pi driver replicating & improving on deprecated features',
-    tags: ['C++', 'Drivers', 'Raspberry Pi', 'V4L2'],
-    status: 'complete',
-	year: '2024',
-  },
-];
-
 // ─── Status config ────────────────────────────────────────────────────────────
 
 const STATUS_META: Record<Status, { label: string; color: string }> = {
 	'in-progress': { label: 'In Progress', color: 'text-light_green' },
 	complete:      { label: 'Complete',    color: 'text-bone/70' },
-	archived:      { label: 'Archived',    color: 'text-sage/70' },
+	archived:      { label: 'Archived',    color: 'text-sage/85' },
 	concept:       { label: 'Concept',     color: 'text-sky_blue/70' },
 };
 
@@ -87,7 +43,7 @@ function ProjectRow({ project, index, shadowScale }: { project: Project; index: 
         >
             {/* Year */}
             <span
-                className="font-mono text-xs tracking-[0.2em] text-sage/60 whitespace-nowrap shrink-0 self-start sm:self-auto"
+                className="font-mono text-xs tracking-[0.2em] text-sage/85 whitespace-nowrap shrink-0 self-start sm:self-auto"
                 style={{ minWidth: '3.5rem' }}
             >
                 {project.year}
@@ -118,7 +74,7 @@ function ProjectRow({ project, index, shadowScale }: { project: Project; index: 
                         {project.title}
                     </h2>
                 </div>
-                <p className="font-mono text-xs tracking-[0.12em] text-sage/70 mt-1 group-hover:text-sage/80 transition-colors duration-300">
+                <p className="font-mono text-xs tracking-[0.12em] text-sage/85 mt-1 group-hover:text-sage transition-colors duration-300">
                     {project.subtitle}
                 </p>
             </div>
@@ -128,7 +84,7 @@ function ProjectRow({ project, index, shadowScale }: { project: Project; index: 
                 {project.tags.map((tag) => (
                     <span
                         key={tag}
-                        className="font-mono text-[0.6rem] tracking-[0.15em] uppercase text-sage/60 border border-bone/10 px-2 py-0.5 shrink-0 whitespace-nowrap"
+                        className="font-mono text-[0.6rem] tracking-[0.15em] uppercase text-sage/85 border border-bone/10 px-2 py-0.5 shrink-0 whitespace-nowrap"
                     >
                         {tag}
                     </span>
@@ -168,7 +124,7 @@ export default function ProjectsPage() {
                 }}
             >
                 <p
-                className="look-at-me opacity-0 font-mono text-xs tracking-[0.35em] uppercase text-sage/60 mb-2"
+                className="look-at-me opacity-0 font-mono text-xs tracking-[0.35em] uppercase text-sage/85 mb-2"
                 style={{ animationDelay: '0ms' }}
                 >
                     Selected Work
@@ -217,13 +173,7 @@ export default function ProjectsPage() {
                 </div>
             </section>
 
-            {/* ── Fade to footer ── */}
-            <div
-                className="h-[40vh]"
-                style={{
-                    background: `linear-gradient(to bottom, ${dithered_background}, ${gradient_background})`,
-                }}
-            />
+            <FadeToFooter className="h-[40vh]" />
 
             <Footer />
         </div>

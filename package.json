@@ -6,29 +6,26 @@
     "dev": "next dev --turbopack",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "eslint .",
+    "covers": "node scripts/fetch-covers.mjs"
   },
   "dependencies": {
     "@react-three/drei": "^10.7.7",
     "@react-three/fiber": "^9.6.1",
     "@react-three/postprocessing": "^3.0.4",
     "@vercel/analytics": "^2.0.1",
-    "@vercel/blob": "^2.3.1",
     "autoprefixer": "^10.4.21",
-    "framer-motion": "^12.16.0",
-    "next": "^16.2.9",
+    "next": "^16.5.3",
     "react": "^19.1.0",
     "react-dom": "^19.1.0",
-    "react-pdf": "^10.0.1",
     "three": "^0.184.0"
   },
   "devDependencies": {
-    "@eslint/eslintrc": "^3",
     "@types/node": "^20",
     "@types/react": "^19.2.14",
     "@types/react-dom": "^19",
     "eslint": "^9",
-    "eslint-config-next": "15.1.7",
+    "eslint-config-next": "^16.5.3",
     "postcss": "^8.5.6",
     "tailwind-scrollbar-hide": "^2.0.0",
     "tailwindcss": "^3.4.17",

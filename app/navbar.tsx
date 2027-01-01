@@ -3,6 +3,7 @@
 import { useState, useEffect } from 'react';
 import { usePathname } from 'next/navigation';
 import Link from 'next/link';
+import { NAV_LINKS } from './data/nav';
 
 const linkStyle = 'text-sage hover:text-light_green transition-colors duration-300';
 const linkStyleMobile = `${linkStyle} border rounded-full border-bone/20 p-1`;
@@ -76,13 +77,10 @@ export default function Navbar() {
                     px-6 py-4
                     border-bone/15
                     dark:border-bone/15
-                    [direction:rtl]
                     `}>
-                    <Link href="/resume" className={linkStyle}>RESUME</Link>
-                    {/* <Link href="/articles" className={linkStyle}>ARTICLES</Link>
-                    <Link href="/photography" className={linkStyle}>PHOTOGRAPHY</Link> */}
-                    <Link href="/tierlist" className={linkStyle}>FUN</Link>
-                    <Link href="/projects" className={linkStyle}>PROJECTS</Link>
+                    {NAV_LINKS.map(({ href, label }) => (
+                        <Link key={href} href={href} className={linkStyle}>{label}</Link>
+                    ))}
                 </div>
 
                 {/* Hamburger Button */}
@@ -90,6 +88,7 @@ export default function Navbar() {
                     <button
                     type="button"
                     aria-label="Toggle navigation"
+                    aria-expanded={menuOpen}
                     onClick={() => setMenuOpen(prev => !prev)}
                     >
                         <div className={`relative w-6 h-6 flex flex-col justify-center items-center`}>
@@ -105,10 +104,9 @@ export default function Navbar() {
                 {/* Mobile Menu */}
                 {menuOpen && (
                 <div className={`sm:hidden bg-forest_deep border border-bone/15 flex flex-col gap-4 p-4 text-xs rounded-xl max-w-[200px] shadow-lg transition-all duration-300 mt-6 ml-auto`}>
-                    <Link href="/tierlist" className={linkStyleMobile} onClick={() => setMenuOpen(false)}>MUSIC</Link>
-                    <Link href="/photography" className={linkStyleMobile} onClick={() => setMenuOpen(false)}>PHOTOGRAPHY</Link>
-                    <Link href="/articles" className={linkStyleMobile} onClick={() => setMenuOpen(false)}>ARTICLES</Link>
-                    <Link href="/resume" className={linkStyleMobile} onClick={() => setMenuOpen(false)}>RESUME</Link>
+                    {NAV_LINKS.map(({ href, label }) => (
+                        <Link key={href} href={href} className={linkStyleMobile} onClick={() => setMenuOpen(false)}>{label}</Link>
+                    ))}
                 </div>
                 )}
             </nav>

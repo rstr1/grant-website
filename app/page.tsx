@@ -3,6 +3,8 @@
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import dynamic from 'next/dynamic';
+import { PROJECTS } from './data/projects';
+import { useMediaQuery } from './lib/hooks';
 import { IconGitHub, IconLinkedIn, IconMail, IconDisc } from './lib/icons';
 
 const ModelViewer = dynamic(() => import('./lib/model-viewer'), { ssr: false });
@@ -12,23 +14,6 @@ const SECTIONS = [
     { id: 'projects', label: 'Projects' },
     { id: 'photography', label: 'Photography' },
     { id: 'resume', label: 'Resume' },
-];
-
-const PROJECTS = [
-    {
-        href: '/projects/3d-dungeon-gen',
-        year: '2026',
-        title: '3D Hexagonal Procedural Generation',
-        blurb: 'Procedural dungeon generation sitting on a hexagonal grid. Built to test and explore various dungeon generation algorithms for world-gen in my WIP video game.',
-        tags: ['C#', 'Unity', 'Procedural Gen'],
-    },
-    {
-        href: '/projects/rpicam-mjpeg',
-        year: '2024',
-        title: 'rpicam-mjpeg',
-        blurb: 'Raspberry Pi camera driver reviving and extending the previously deprecated features from RaspiMJPEG, written against V4L2 and the libcamera stack.',
-        tags: ['C++', 'Linux', 'V4L2', 'libcamera'],
-    },
 ];
 
 const LINKS = [
@@ -155,6 +140,8 @@ function Em({ children }: { children: React.ReactNode }) {
 
 export default function Page() {
     const active = useActiveSection();
+    // The heart is hidden below Tailwind's `lg`, so don't download its 3D code there.
+    const showModel = useMediaQuery('(min-width: 1024px)');
 
     return (
         <div id="home-root" className="relative min-h-screen bg-forest font-geist text-sage selection:bg-light_green/25">
@@ -190,7 +177,7 @@ export default function Page() {
                                 }}
                             />
                             <div className="relative h-full w-full">
-                                <ModelViewer />
+                                {showModel && <ModelViewer />}
                             </div>
                         </div>
                     </div>
@@ -222,26 +209,26 @@ export default function Page() {
                             In 2026, I completed my <Em>Bachelor of Advanced Computing</Em> &amp; <Em>Bachelor of Commerce</Em> at <Em>USYD</Em>.
                         </Paragraph>
                         <Paragraph>
-                            I&apos;ve spent the past 5 years pouring myself into the some of the most interesting units available: <Em>machine learning</Em>, <Em>cybersecurity</Em> and <Em>cloud computing</Em> on the computer science side, with <Em>corporate finance</Em> and <Em>portfolio management</Em> on the commerce side.
+                            I&apos;ve spent the past 5 years pouring myself into some of the most interesting units available: <Em>machine learning</Em>, <Em>cybersecurity</Em> and <Em>cloud computing</Em> on the computer science side, with <Em>corporate finance</Em> and <Em>portfolio management</Em> on the commerce side.
                         </Paragraph>
                         <Paragraph>
-                            In my free time, I tend to work on <Em>side-projects</Em> and love seeking out <Em>new music</Em>. Given the option though, I&apos;d  rather be outdoors — <Em>fishing</Em>, <Em>hiking</Em>, <Em>taking photos</Em>, anything that gets me away from the screens.
+                            In my free time, I tend to work on <Em>side-projects</Em> and love seeking out <Em>new music</Em>. Given the option though, I&apos;d rather be outside with friends: <Em>fishing</Em>, <Em>hiking</Em>, <Em>taking photos</Em>, anything that keeps me grounded.
                         </Paragraph>
                     </Section>
 
                     <Section id="projects" label="Projects">
                         <ul className="group/list">
-                            {PROJECTS.map(({ href, year, title, blurb, tags }) => (
+                            {PROJECTS.map(({ slug, year, title, blurb, tags }) => (
                                 <li
-                                    key={href}
+                                    key={slug}
                                     className="mb-3 transition-opacity duration-300 lg:group-hover/list:opacity-50 lg:hover:!opacity-100"
                                 >
                                     <Link
-                                        href={href}
+                                        href={`/projects/${slug}`}
                                         className="group block rounded-lg p-4 pl-10 transition-colors duration-300 hover:bg-sage/5 hover:shadow-lg hover:outline-light_green"
                                     >
                                         <div className="flex items-baseline gap-4">
-                                            <span className="font-mono text-xs uppercase tracking-[0.15em] text-sage/60">
+                                            <span className="font-mono text-xs uppercase tracking-[0.15em] text-sage/85">
                                                 {year}
                                             </span>
                                             <h3 className="font-medium text-bone transition-colors duration-300 group-hover:text-light_green">
@@ -274,7 +261,7 @@ export default function Page() {
 
                     <Section id="photography" label="Photography">
                         <Paragraph>
-                            Photography for me is primarily a hobby through which I can chronicle significant periods of my life — where I&apos;ve been, who I was there with, and what else was around us. Carrying around a camera pushes me to notice the small details of everything happening around me.
+                            A small collection of my favourite shots.
                         </Paragraph>
                         <Link
                             href="/photography"
@@ -305,7 +292,7 @@ export default function Page() {
                         </div>
                     </Section>
 
-                    <p className="pb-10 font-mono text-sm text-sage/50">
+                    <p className="pb-10 font-mono text-sm text-sage/85">
                         © Grant Dong {new Date().getFullYear()}
                     </p>
                 </main>

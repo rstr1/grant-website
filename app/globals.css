@@ -21,6 +21,19 @@ html:has([data-overscroll="none"]) {
   overscroll-behavior-y: none;
 }
 
+/* Content that fades in on scroll is simply visible with reduced motion or no JS. */
+@media (prefers-reduced-motion: reduce) {
+  .look-at-me {
+    opacity: 1;
+    animation: none;
+  }
+}
+@media (scripting: none) {
+  .look-at-me {
+    opacity: 1;
+  }
+}
+
 @layer base {
 
   nav {

@@ -1,4 +1,5 @@
 import React from 'react';
+import { dithered_background, gradient_background } from './constants';
 
 // ─── Section wrapper ──────────────────────────────────────────────────────────
 
@@ -19,9 +20,34 @@ export function Divider() {
   return <div className="border-t border-bone/10 my-10" />;
 }
 
+// ─── Body paragraph ───────────────────────────────────────────────────────────
+
+export function Paragraph({ children }: { children: React.ReactNode }) {
+  return (
+    <p
+      className="font-geist text-sage/90 leading-relaxed mb-6 max-w-[68ch]"
+      style={{ fontSize: 'clamp(0.75rem, 2vw, 1rem)' }}
+    >
+      {children}
+    </p>
+  );
+}
+
+// ─── Fade to footer ───────────────────────────────────────────────────────────
+// Pass the height as a class, e.g. "h-[40vh]".
+
+export function FadeToFooter({ className }: { className: string }) {
+  return (
+    <div
+      className={className}
+      style={{ background: `linear-gradient(to bottom, ${dithered_background}, ${gradient_background})` }}
+    />
+  );
+}
+
 // ─── Media slot ───────────────────────────────────────────────────────────────
-// Placeholder for an image / graph / video. Pass `src` once you have the file
-// (put it in /public, e.g. src="/images/billy/hero.png") and it renders the image.
+// A framed image with an optional caption. Files live in /public,
+// e.g. src="/images/billy/hero.png".
 
 export function MediaSlot({
   label,
@@ -31,27 +57,17 @@ export function MediaSlot({
 }: {
   label: string;
   caption?: string;
-  src?: string;
+  src: string;
   aspect?: string;
 }) {
   return (
     <figure className="w-full">
-      <div
-        className={`${aspect} w-full overflow-hidden flex items-center justify-center ${
-          src ? 'border border-bone/10' : 'border border-dashed border-bone/20 bg-bone/[0.02]'
-        }`}
-      >
-        {src ? (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img src={src} alt={caption ?? label} className="w-full h-full object-cover" />
-        ) : (
-          <span className="font-mono text-[0.65rem] tracking-[0.25em] uppercase text-sage/40 text-center px-4">
-            [ {label} ]
-          </span>
-        )}
+      <div className={`${aspect} w-full overflow-hidden border border-bone/10`}>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={src} alt={label} className="w-full h-full object-cover" />
       </div>
       {caption && (
-        <figcaption className="font-mono text-xs text-sage/50 mt-3">{caption}</figcaption>
+        <figcaption className="font-mono text-xs text-sage/85 mt-3">{caption}</figcaption>
       )}
     </figure>
   );

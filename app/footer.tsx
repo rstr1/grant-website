@@ -23,15 +23,15 @@ export default function Footer({ bgColor = gradient_background }: FooterProps) {
                         <span className="font-geist text-3xl font-semibold text-bone tracking-tight">
                             Grant Dong
                         </span>
-                        <span className="text-xs uppercase tracking-[0.2em] text-sage/60">
-                            Computer Science &amp; Finance Student @ USYD
+                        <span className="text-xs uppercase tracking-[0.2em] text-sage/85">
+                            Computer Science &amp; Finance Graduate @ USYD
                         </span>
                     </div>
 
                     {/* Right */}
                     <div className="flex gap-16 text-sm sm:pr-20 xs:justify-center sm:justify-between">
                         <div className="flex flex-col gap-3">
-                            <span className="text-xs uppercase tracking-[0.2em] text-sage/50 mb-1">
+                            <span className="text-xs uppercase tracking-[0.2em] text-sage/85 mb-1">
                                 Work
                             </span>
                             <a href="/resume" className="font-mono hover:text-light_green transition-colors duration-300 text-xs">
@@ -39,7 +39,7 @@ export default function Footer({ bgColor = gradient_background }: FooterProps) {
                             </a>
                         </div>
                         <div className="flex flex-col gap-3">
-                            <span className="text-xs uppercase tracking-[0.2em] text-sage/50 mb-1">
+                            <span className="text-xs uppercase tracking-[0.2em] text-sage/85 mb-1">
                                 Contact
                             </span>
                             <a href="mailto:grantdong.work@gmail.com" className="font-mono hover:text-light_green transition-colors duration-300 text-xs">
@@ -58,10 +58,10 @@ export default function Footer({ bgColor = gradient_background }: FooterProps) {
 
                 {/* Bottom */}
                 <div className="border-t border-bone/10 pt-8 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3">
-                    <p className="text-xs text-sage/50 tracking-wide">
+                    <p className="text-xs text-sage/85 tracking-wide">
                         &copy; {new Date().getFullYear()} Grant Dong. All rights reserved.
                     </p>
-                    <p className="text-xs text-sage/40 tracking-[0.15em] uppercase">
+                    <p className="text-xs text-sage/85 tracking-[0.15em] uppercase">
                         Sydney, Australia
                     </p>
                 </div>

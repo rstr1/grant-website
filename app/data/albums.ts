@@ -13,6 +13,11 @@ export type Album = {
   background?: number | string;
 };
 
+/** Saved by `npm run covers`. Run it after adding an album. */
+export const savedCover = (mbid: string) => `/covers/${mbid}.jpg`;
+/** Fetches from the Cover Art Archive: slower, but works for any album. */
+export const archiveCover = (mbid: string, size: 250 | 500 | 1200) => `/api/cover/${mbid}?size=${size}`;
+
 /**
   {
     key: "",

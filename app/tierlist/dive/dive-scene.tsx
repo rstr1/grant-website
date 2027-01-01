@@ -2,10 +2,11 @@
 
 import { useEffect, useMemo, useRef, useState, Suspense, type RefObject } from "react";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
-import { EffectComposer, Bloom, wrapEffect } from "@react-three/postprocessing";
+import { EffectComposer, Bloom } from "@react-three/postprocessing";
 import * as THREE from "three";
-import type { Album } from "../../data/albums";
+import { archiveCover, savedCover, type Album } from "../../data/albums";
 import { useDiveScroll } from "./use-dive-scroll";
+import { useMediaQuery } from "../../lib/hooks";
 import { Html } from "@react-three/drei";
 
 /* -------------------------------------------------------------------------- */
@@ -65,6 +66,10 @@ const SHAFT_QUAT = new THREE.Quaternion().setFromUnitVectors(
   new THREE.Vector3(0, 1, 0),
   SHAFT_DIR.clone().negate(),
 );
+
+// How close (in depth) the camera must be before a cover is fetched. At most
+// ~46 units are on screen once level, so the rest is head start for loading.
+const COVER_LOAD_DISTANCE = 200;
 
 // Album fallback colour
 const FALLBACK_COLOUR = "#000000"
@@ -473,14 +478,6 @@ function safeRating(album: Album): number {
   return Number.isFinite(album.rating) ? album.rating : DEFAULT_RATING;
 }
 
-function coverUrl(mbid: string): string {
-  return `/api/cover/${mbid}?size=500`;
-}
-
-function coverUrlHQ(mbid: string): string {
-  return `/api/cover/${mbid}?size=1200`;
-}
-
 /* -------------------------------------------------------------------------- */
 /*  Album placement                                                           */
 /* -------------------------------------------------------------------------- */
@@ -526,7 +523,7 @@ function usePlacedAlbums(albums: Album[]): Placed[] {
         if (next.minDist > best.minDist) best = next;
       }
 
-      if (best.minDist < MIN_SEPARATION) {
+      if (process.env.NODE_ENV === "development" && best.minDist < MIN_SEPARATION) {
         console.warn(
           `[dive] couldn't find a fully clear spot for "${album.title}" after ${MAX_PLACEMENT_ATTEMPTS} attempts ` +
           `(closest neighbour ${best.minDist.toFixed(1)} units away, target ${MIN_SEPARATION}). ` +
@@ -558,11 +555,14 @@ function usePlacedAlbums(albums: Album[]): Placed[] {
 
 function AlbumMarker({
   placed,
+  still,
   isSelected,
   onSelect,
   onDeselect,
 }: {
   placed: Placed;
+  /** Reduced motion: don't bob or drift. */
+  still: boolean;
   isSelected: boolean;
   onSelect: (album: Album) => void;
   onDeselect: () => void;
@@ -579,6 +579,7 @@ function AlbumMarker({
   const [texture, setTexture]   = useState<THREE.Texture | null>(null);
   const [hqTexture, setHqTexture] = useState<THREE.Texture | null>(null);
   const [errored, setErrored]   = useState(false);
+  const [nearby, setNearby]     = useState(false);
   const [hovered, setHovered]   = useState(false);
   const hasValidMbid = Boolean(album.mbid && album.mbid.length === 36);
   const lerpedPos   = useRef(new THREE.Vector3());
@@ -587,37 +588,34 @@ function AlbumMarker({
   const camDir      = useRef(new THREE.Vector3());
   const posInit     = useRef(false);
 
-  // Small album cover fetch
+  // Small album cover fetch, once the camera gets near
   useEffect(() => {
-    if (!hasValidMbid) return;
+    if (!nearby || !hasValidMbid) return;
     let cancelled = false;
-    const url    = coverUrl(album.mbid);
-    console.log(`[dive] requesting cover for "${album.title}":`, url);
     const loader = new THREE.TextureLoader();
-    loader.load(
-      url,
-      (tex) => {
-        if (cancelled) return;
-        console.log(`[dive] cover loaded for "${album.title}"`);
-        tex.colorSpace = THREE.SRGBColorSpace;
-        setTexture(tex);
-      },
-      undefined,
-      (err) => {
+    const show = (tex: THREE.Texture) => {
+      if (cancelled) return;
+      tex.colorSpace = THREE.SRGBColorSpace;
+      setTexture(tex);
+    };
+    // Use the saved cover, or the archive if this album doesn't have one yet.
+    loader.load(savedCover(album.mbid), show, undefined, () => {
+      if (cancelled) return;
+      loader.load(archiveCover(album.mbid, 500), show, undefined, (err) => {
         if (cancelled) return;
         console.error(`[dive] cover FAILED for "${album.title}":`, err);
         setErrored(true);
-      }
-    );
+      });
+    });
     return () => { cancelled = true; };
-  }, [album.mbid, hasValidMbid, album.title]);
+  }, [nearby, album.mbid, hasValidMbid, album.title]);
 
   // Large album cover fetch
   useEffect(() => {
   if (!isSelected || !hasValidMbid || hqTexture) return;
   let cancelled = false;
   new THREE.TextureLoader().load(
-    coverUrlHQ(album.mbid),
+    archiveCover(album.mbid, 1200),
     (tex) => {
       if (cancelled) return;
       tex.colorSpace = THREE.SRGBColorSpace;
@@ -631,7 +629,9 @@ function AlbumMarker({
 
   useFrame(({ clock, camera, size }, delta) => {
     if (!meshRef.current) return;
-    const t = clock.getElapsedTime();
+    const t = still ? 0 : clock.getElapsedTime();
+
+    if (!nearby && Math.abs(camera.position.y - placed.baseY) < COVER_LOAD_DISTANCE) setNearby(true);
 
     /* ── Natural position (undulation + drift) ─────────────────────── */
     const naturalY = placed.baseY + Math.sin(t * placed.speed + placed.phase) * UNDULATE_RANGE * DEPTH_SCALE;
@@ -727,7 +727,7 @@ function AlbumMarker({
       {showFallback ? (
         <meshBasicMaterial key="fallback" color={colour} side={THREE.DoubleSide} />
       ) : (
-        <meshBasicMaterial key="texture" map={texture} side={THREE.DoubleSide} />
+        <meshBasicMaterial key="texture" map={activeTexture} side={THREE.DoubleSide} />
       )}
 
       {hovered && !isSelected && (
@@ -1196,10 +1196,11 @@ function Scene({ albums, progressRef, selectedKey, onAlbumSelect }: {
   onAlbumSelect: (key: string | null) => void;
 }) {
   const placed = usePlacedAlbums(albums);
+  const still = useMediaQuery("(prefers-reduced-motion: reduce)");
 
   useEffect(() => {
     albums.forEach((a) => {
-      if (!Number.isFinite(a.rating)) {
+      if (process.env.NODE_ENV === "development" && !Number.isFinite(a.rating)) {
         console.warn(
           `[dive] "${a.title}" (key: "${a.key}") has a missing or non-numeric rating:`,
           a.rating,
@@ -1246,6 +1247,7 @@ function Scene({ albums, progressRef, selectedKey, onAlbumSelect }: {
         <AlbumMarker
           key={p.album.key}
           placed={p}
+          still={still}
           isSelected={p.album.key === selectedKey}
           onSelect={(album) => onAlbumSelect(album.key)}
           onDeselect={() => onAlbumSelect(null)}
@@ -1284,17 +1286,17 @@ function ReviewPanel({ album, onClose }: { album: Album | null; onClose: () => v
     <div
       className={`pointer-events-none absolute z-20 flex transition-opacity duration-300 ease-out
         inset-x-0 top-[48vh] bottom-6 justify-center items-start px-4
-        md:inset-x-auto md:left-auto md:top-10 md:bottom-10 md:right-0 md:px-12 md:pt-48 lg:px-32 xl:px-48
+        md:inset-x-auto md:left-auto md:top-10 md:bottom-10 md:right-0 md:items-center md:px-12 lg:px-32 xl:px-48
         ${album ? "opacity-100" : "opacity-0"}`}
     >
       {album && (
-        <div className="pointer-events-auto relative flex max-h-[calc(52vh-1.5rem)] w-[min(28rem,calc(100vw-2rem))] md:max-h-[calc(100vh-30rem)] md:w-[min(36rem,var(--panel-max-w,36rem))] flex-col">
+        <div className="pointer-events-auto relative flex max-h-[calc(52vh-1.5rem)] w-[min(28rem,calc(100vw-2rem))] md:max-h-[min(40rem,calc(100vh-7rem))] md:w-[min(36rem,var(--panel-max-w,36rem))] flex-col">
           {/* Frosted background layer: this is what actually blurs the scene
               behind the card. It's masked to fade out toward the edges so the
               blur feathers into its surroundings, and kept separate from the
               text below so the fade never touches the text's own opacity. */}
           <div
-            className={`card-fade-mask absolute inset-0 rounded-3xl bg-black/5 transition-[backdrop-filter] duration-1000 ease-out ${
+            className={`card-fade-mask absolute inset-0 rounded-3xl bg-black/30 transition-[backdrop-filter] duration-1000 ease-out ${
               revealed ? "backdrop-blur-xs" : "backdrop-blur-none"
             }`}
           />
@@ -1309,7 +1311,7 @@ function ReviewPanel({ album, onClose }: { album: Album | null; onClose: () => v
             <div className="flex items-start justify-between gap-12">
               <div className="min-w-0">
                 <h2 className="font-playfair text-4xl font-bold text-white/90">{album.title}</h2>
-                <p className="pt-4 text-xl text-white/50">{album.artist} · {album.year}</p>
+                <p className="pt-4 text-xl text-white/80">{album.artist} · {album.year}</p>
               </div>
               <div className="flex shrink-0 items-start gap-4">
                 <span className="text-4xl font-semibold leading-none text-white/85 pr-4">{album.rating.toFixed(1)}</span>
@@ -1317,7 +1319,7 @@ function ReviewPanel({ album, onClose }: { album: Album | null; onClose: () => v
                   type="button"
                   onClick={onClose}
                   aria-label="Close review"
-                  className="mt-1 text-2xl leading-none text-white/40 transition-colors hover:text-white/80"
+                  className="mt-1 text-2xl leading-none text-white/80 transition-colors hover:text-white"
                 >
                   &times;
                 </button>
@@ -1327,12 +1329,12 @@ function ReviewPanel({ album, onClose }: { album: Album | null; onClose: () => v
             <div className="review-scroll mt-3 min-h-0 flex-1 overflow-y-auto border-t border-white/10 pr-5 pt-3">
               {album.review ? (
                 album.review.split("\n").filter(Boolean).map((para, i) => (
-                  <p key={i} className="mb-3 text-base leading-relaxed text-white/75">
+                  <p key={i} className="mb-3 text-base leading-relaxed text-white/85">
                     {para}
                   </p>
                 ))
               ) : (
-                <p className="text-sm italic text-white/30">Review coming soon.</p>
+                <p className="text-sm italic text-white/80">Review coming soon.</p>
               )}
             </div>
           </div>
@@ -1373,6 +1375,16 @@ export default function DiveScene({
 }) {
   const progressRef = useDiveScroll(sectionRef);
   const [selectedKey, setSelectedKey] = useState<string | null>(null);
+
+  // Close the review panel on Escape
+  useEffect(() => {
+    if (!selectedKey) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setSelectedKey(null);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [selectedKey]);
 
   const selectedAlbum = albums.find((a) => a.key === selectedKey) ?? null;
 
