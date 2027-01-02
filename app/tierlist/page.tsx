@@ -32,13 +32,21 @@ export default function Tierlist() {
   // null until we know what this browser supports and prefers.
   const [view, setView] = useState<View | null>(null);
   const [webgl, setWebgl] = useState(true);
+  // `?album=KEY` opens the page at that album.
+  const [openKey, setOpenKey] = useState<string | null>(null);
 
   useEffect(() => {
     const id = requestAnimationFrame(() => {
       const hasWebGL = supportsWebGL();
-      const asked = new URLSearchParams(window.location.search).get("view");
+      const params = new URLSearchParams(window.location.search);
+      const asked = params.get("view");
       const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       setWebgl(hasWebGL);
+      setOpenKey(params.get("album"));
+      // Drop it from the URL once read, so refreshing doesn't repeat the dive.
+      if (params.has("album")) {
+        window.history.replaceState(null, "", asked ? `?view=${asked}` : window.location.pathname);
+      }
       setView(!hasWebGL || asked === "list" || (calm && asked !== "dive") ? "list" : "dive");
     });
     return () => cancelAnimationFrame(id);
@@ -47,6 +55,7 @@ export default function Tierlist() {
   const toggle = () => {
     const next: View = view === "dive" ? "list" : "dive";
     setView(next);
+    setOpenKey(null);
     window.history.replaceState(null, "", `?view=${next}`);
     window.scrollTo(0, 0);
   };
@@ -65,20 +74,20 @@ export default function Tierlist() {
         </button>
       )}
 
-      {view === "dive" && <Dive />}
+      {view === "dive" && <Dive openKey={openKey} />}
 
       {view === "list" && (
         <div className="min-h-screen px-[10%] pb-40 pt-32">
           <p aria-hidden="true" className="font-playfair text-5xl font-bold text-bone sm:text-6xl">Music</p>
           <p className="mt-4 text-lg text-sage">Albums I&apos;ve rated, best first.</p>
-          <AlbumList />
+          <AlbumList openKey={openKey} />
         </div>
       )}
     </>
   );
 }
 
-function Dive() {
+function Dive({ openKey }: { openKey: string | null }) {
   const diveSectionRef = useRef<HTMLDivElement>(null);
 
   return (
@@ -87,7 +96,7 @@ function Dive() {
     >
       <section ref={diveSectionRef} className="relative block" style={{ height: `${DIVE_VH}vh` }}>
         <div className="sticky top-0 h-screen w-full overflow-hidden">
-          <DiveScene albums={albumData} sectionRef={diveSectionRef} />
+          <DiveScene albums={albumData} sectionRef={diveSectionRef} openKey={openKey} />
         </div>
       </section>
     </div>

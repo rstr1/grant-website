@@ -143,6 +143,9 @@ const WATER_LEVEL_OFFSET = -4;
 // Fraction of total scroll progress consumed by the above-water descent.
 const SURFACE_THRESHOLD = 0.1;
 
+// Seconds taken to dive to an album opened from a link.
+const AUTO_DIVE_SECONDS = 4;
+
 /* -------------------------------------------------------------------------- */
 /*  Camera Pitch Tunables                                                     */
 /* -------------------------------------------------------------------------- */
@@ -1186,17 +1189,64 @@ function DepthRig({
 }
 
 /* -------------------------------------------------------------------------- */
+/*  AutoDive                                                                  */
+/* -------------------------------------------------------------------------- */
+
+/** Scrolls down to one album, then selects it. Any input from the visitor stops it. */
+function AutoDive({ target, maxDepth, instant, onArrive }: {
+  target: Placed;
+  maxDepth: number;
+  /** Reduced motion: go straight there. */
+  instant: boolean;
+  onArrive: () => void;
+}) {
+  const elapsed = useRef(0);
+  const done    = useRef(false);
+
+  useEffect(() => {
+    const stop = () => { done.current = true; };
+    const events = ["wheel", "touchstart", "pointerdown", "keydown"] as const;
+    events.forEach((name) => window.addEventListener(name, stop, { passive: true }));
+    return () => events.forEach((name) => window.removeEventListener(name, stop));
+  }, []);
+
+  useFrame(({ camera }, delta) => {
+    const el = document.getElementById("scroll-container");
+    if (done.current || !el) return;
+
+    // Capped so a slow first frame doesn't skip the start of the dive.
+    elapsed.current += Math.min(delta, 0.05);
+    const t = instant ? 1 : Math.min(1, elapsed.current / AUTO_DIVE_SECONDS);
+
+    // The scroll position at which DepthRig puts the camera level with the album.
+    const progress = SURFACE_THRESHOLD + (-target.baseY / maxDepth) * (1 - SURFACE_THRESHOLD);
+    el.scrollTop = THREE.MathUtils.smootherstep(t, 0, 1) * progress * (el.scrollHeight - el.clientHeight);
+
+    if (instant) camera.position.y = target.baseY;
+    // The camera trails the scroll, so wait for it to catch up.
+    if (t === 1 && Math.abs(camera.position.y - target.baseY) < 2) {
+      done.current = true;
+      onArrive();
+    }
+  });
+
+  return null;
+}
+
+/* -------------------------------------------------------------------------- */
 /*  Scene                                                                     */
 /* -------------------------------------------------------------------------- */
 
-function Scene({ albums, progressRef, selectedKey, onAlbumSelect }: {
+function Scene({ albums, progressRef, openKey, selectedKey, onAlbumSelect }: {
   albums: Album[];
   progressRef: RefObject<number>;
+  openKey: string | null;
   selectedKey: string | null;
   onAlbumSelect: (key: string | null) => void;
 }) {
   const placed = usePlacedAlbums(albums);
   const still = useMediaQuery("(prefers-reduced-motion: reduce)");
+  const openTarget = placed.find((p) => p.album.key === openKey);
 
   useEffect(() => {
     albums.forEach((a) => {
@@ -1228,6 +1278,14 @@ function Scene({ albums, progressRef, selectedKey, onAlbumSelect }: {
     <>
       {/* ── Camera / fog / colour control ─────────────────────────── */}
       <DepthRig progressRef={progressRef} maxDepth={maxDepth} />
+      {openTarget && (
+        <AutoDive
+          target={openTarget}
+          maxDepth={maxDepth}
+          instant={still}
+          onArrive={() => onAlbumSelect(openTarget.album.key)}
+        />
+      )}
 
       {/* ── Above-water atmosphere (sky dome + clouds + sun) ──────── */}
       <SkyDome />
@@ -1369,9 +1427,12 @@ function ReviewPanel({ album, onClose }: { album: Album | null; onClose: () => v
 export default function DiveScene({
   albums,
   sectionRef,
+  openKey,
 }: {
   albums: Album[];
   sectionRef: RefObject<HTMLElement | null>;
+  /** Album to dive to and select on arrival. */
+  openKey: string | null;
 }) {
   const progressRef = useDiveScroll(sectionRef);
   const [selectedKey, setSelectedKey] = useState<string | null>(null);
@@ -1400,7 +1461,7 @@ export default function DiveScene({
     >
       <color attach="background" args={[BACKGROUND_COLOUR]} />
       <Suspense fallback={null}>
-        <Scene albums={albums} progressRef={progressRef} selectedKey={selectedKey} onAlbumSelect={setSelectedKey} />
+        <Scene albums={albums} progressRef={progressRef} openKey={openKey} selectedKey={selectedKey} onAlbumSelect={setSelectedKey} />
       </Suspense>
     </Canvas>
     <ReviewPanel album={selectedAlbum} onClose={() => setSelectedKey(null)} />
